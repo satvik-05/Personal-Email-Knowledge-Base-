@@ -8,7 +8,7 @@ A RAG pipeline that turns email archives into a searchable, queryable knowledge 
 - **Thread reconstruction** via `In-Reply-To`/`References` headers with subject-line fallback
 - **Hybrid retrieval** combining semantic search (FAISS + `all-MiniLM-L6-v2`) and BM25 (SQLite FTS5), fused with Reciprocal Rank Fusion
 - **Cross-encoder reranking** (`ms-marco-MiniLM-L-6-v2`) for precision
-- **Grounded generation** with citation markers `[n]` — uses Claude API, local HuggingFace, or extractive fallback
+- **Grounded generation** with citation markers `[n]` — uses Claude API, Groq API, local HuggingFace, or extractive fallback
 - **Streamlit UI** with thread browser, timeline view, and decision tracker
 
 ## Architecture
@@ -35,14 +35,14 @@ query
 pip install -r requirements.txt
 ```
 
-Requirements: `streamlit`, `sentence-transformers`, `faiss-cpu`, `torch`, `anthropic`
+Requirements: `streamlit`, `sentence-transformers`, `faiss-cpu`, `torch`, `anthropic`, `groq`, `python-dotenv`
 
 ### 2. Configure
 
 Copy `.env` and set your preferences:
 
 ```bash
-# LLM backend: "extractive" (no API needed), "anthropic", or "local"
+# LLM backend: "extractive" (no API needed), "anthropic", "groq", or "local"
 EKB_LLM_BACKEND=extractive
 
 # Cross-encoder reranking: "1" enabled, "0" disabled
@@ -50,6 +50,11 @@ EKB_RERANK=1
 
 # Only needed if using anthropic backend
 ANTHROPIC_API_KEY=your-key-here
+
+# Only needed if using groq backend
+GROQ_API_KEY=your-key-here
+# Optional: override model (default: openai/gpt-oss-120b)
+EKB_GROQ_MODEL=openai/gpt-oss-120b
 
 # Optional: override model (default: claude-sonnet-4-20250514)
 EKB_ANTHROPIC_MODEL=claude-sonnet-4-20250514
@@ -76,6 +81,7 @@ docker run -p 8501:8501 --env-file .env ekb
 |---|---|---|---|
 | **Extractive** | `extractive` | No | Default. Returns top snippets directly, no LLM call. |
 | **Claude API** | `anthropic` | Yes (`ANTHROPIC_API_KEY`) | Grounded answers with `[n]` citations via Claude. |
+| **Groq API** | `groq` | Yes (`GROQ_API_KEY`) | Grounded answers via Groq-hosted models. |
 | **Local HF** | `local` | No | Runs `flan-t5-base` locally. Slow on CPU. |
 
 ## Eval Suite

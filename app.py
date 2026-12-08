@@ -4,8 +4,11 @@ import tempfile
 from pathlib import Path
 
 import streamlit as st
+from dotenv import load_dotenv
 
 from ekb.pipeline import Pipeline
+
+load_dotenv()
 
 st.set_page_config(page_title="Email Knowledge Base", layout="wide")
 st.title("Email Knowledge Base")

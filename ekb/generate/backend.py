@@ -1,4 +1,4 @@
-"""Pluggable LLM backend — API (Anthropic) or local HF. Env-configured."""
+"""Pluggable LLM backend — API (Anthropic, Groq) or local HF. Env-configured."""
 
 from __future__ import annotations
 
@@ -11,6 +11,8 @@ def generate_text(prompt: str) -> str:
 
     if backend == "anthropic":
         return _anthropic(prompt)
+    elif backend == "groq":
+        return _groq(prompt)
     elif backend == "local":
         return _local_hf(prompt)
     else:
@@ -26,6 +28,16 @@ def _anthropic(prompt: str) -> str:
         messages=[{"role": "user", "content": prompt}],
     )
     return message.content[0].text
+
+
+def _groq(prompt: str) -> str:
+    import groq
+    client = groq.Groq()  # reads GROQ_API_KEY
+    response = client.chat.completions.create(
+        model=os.environ.get("EKB_GROQ_MODEL", "openai/gpt-oss-120b"),
+        messages=[{"role": "user", "content": prompt}],
+    )
+    return response.choices[0].message.content
 
 
 # ponytail: local HF pipeline, heavy on CPU — use API backend for production

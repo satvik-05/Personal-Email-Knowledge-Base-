@@ -32,7 +32,7 @@ def generate(
     citations = build_citations(candidates, store)
     backend = os.environ.get("EKB_LLM_BACKEND", "extractive")
 
-    if backend in ("anthropic", "local"):
+    if backend in ("anthropic", "groq", "local"):
         context = build_context(candidates, store)
         prompt = _PROMPT_TEMPLATE.format(context=context, question=question)
         raw = generate_text(prompt)
