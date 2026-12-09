@@ -51,7 +51,9 @@ CREATE TABLE IF NOT EXISTS chunks (
 class EmailStore:
     def __init__(self, db_path: str | Path = "ekb.db"):
         self.db_path = Path(db_path)
-        self._conn = sqlite3.connect(str(self.db_path))
+        # Streamlit reruns on new threads but reuses the cached Pipeline.
+        # shortcut: one shared connection, use one per request if there are concurrent users
+        self._conn = sqlite3.connect(str(self.db_path), check_same_thread=False)
         self._conn.row_factory = sqlite3.Row
         self._conn.executescript(_SCHEMA)
 

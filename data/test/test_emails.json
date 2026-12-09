@@ -1,0 +1,110 @@
+[
+  {
+    "message_id": "<off-001@example.com>",
+    "subject": "Team offsite planning",
+    "from": "priya@example.com",
+    "to": [
+      "rahul@example.com",
+      "meera@example.com"
+    ],
+    "date": "2025-03-01T09:00:00Z",
+    "body": "Hi both,\n\nWe need to plan the team offsite for April. Budget is 150,000 rupees for 12 people. Options are Goa, Coorg or Pondicherry. Please share your preference by Friday."
+  },
+  {
+    "message_id": "<off-002@example.com>",
+    "subject": "Re: Team offsite planning",
+    "from": "rahul@example.com",
+    "to": [
+      "priya@example.com",
+      "meera@example.com"
+    ],
+    "date": "2025-03-02T11:20:00Z",
+    "body": "I vote for Coorg. Goa would exceed the budget once you add flights. Coorg is a 6 hour bus ride and a homestay costs about 3,500 rupees per room per night.",
+    "in_reply_to": "<off-001@example.com>",
+    "references": [
+      "<off-001@example.com>"
+    ]
+  },
+  {
+    "message_id": "<off-003@example.com>",
+    "subject": "Re: Team offsite planning",
+    "from": "priya@example.com",
+    "to": [
+      "rahul@example.com",
+      "meera@example.com"
+    ],
+    "date": "2025-03-05T17:00:00Z",
+    "body": "We decided on Coorg, April 18 to 20. Meera, please book the homestay by March 15. Rahul, you arrange the bus.",
+    "in_reply_to": "<off-002@example.com>",
+    "references": [
+      "<off-001@example.com>",
+      "<off-002@example.com>"
+    ]
+  },
+  {
+    "message_id": "<db-001@example.com>",
+    "subject": "Database outage on March 3",
+    "from": "arjun@example.com",
+    "to": [
+      "priya@example.com",
+      "rahul@example.com"
+    ],
+    "date": "2025-03-03T02:15:00Z",
+    "body": "The primary Postgres database went down at 01:50. The disk was 100% full because WAL files were not being archived. The API returned 500 errors for 25 minutes. I have failed over to the replica."
+  },
+  {
+    "message_id": "<db-002@example.com>",
+    "subject": "Re: Database outage on March 3",
+    "from": "rahul@example.com",
+    "to": [
+      "arjun@example.com",
+      "priya@example.com"
+    ],
+    "date": "2025-03-03T09:40:00Z",
+    "body": "Root cause: the archive script was failing silently since the credentials were rotated on February 28. Fix: update the credentials and add an alert when disk usage crosses 80%.",
+    "in_reply_to": "<db-001@example.com>",
+    "references": [
+      "<db-001@example.com>"
+    ]
+  },
+  {
+    "message_id": "<db-003@example.com>",
+    "subject": "Re: Database outage on March 3",
+    "from": "priya@example.com",
+    "to": [
+      "arjun@example.com",
+      "rahul@example.com"
+    ],
+    "date": "2025-03-04T10:00:00Z",
+    "body": "Agreed. Action items: Arjun adds the disk alert by March 7. Rahul adds a monthly failover drill. I will send the incident summary to customers.",
+    "in_reply_to": "<db-002@example.com>",
+    "references": [
+      "<db-001@example.com>",
+      "<db-002@example.com>"
+    ]
+  },
+  {
+    "message_id": "<hire-001@example.com>",
+    "subject": "Hiring: backend engineer",
+    "from": "meera@example.com",
+    "to": [
+      "priya@example.com"
+    ],
+    "date": "2025-03-06T14:00:00Z",
+    "body": "We have 3 shortlisted candidates for the backend role. Sneha is strongest in system design, Karan has 5 years of Python, and Vikram has Kafka experience. Interviews are next week."
+  },
+  {
+    "message_id": "<hire-002@example.com>",
+    "subject": "Re: Hiring: backend engineer",
+    "from": "priya@example.com",
+    "to": [
+      "meera@example.com"
+    ],
+    "date": "2025-03-14T18:30:00Z",
+    "body": "Final decision: we are going with Sneha. Please send the offer letter with a joining date of May 5.",
+    "in_reply_to": "<hire-001@example.com>",
+    "references": [
+      "<hire-001@example.com>"
+    ]
+  }
+]
